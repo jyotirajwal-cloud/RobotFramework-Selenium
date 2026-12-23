@@ -78,6 +78,40 @@ robot TestCases/CheckoutTest.robot
 
 The framework currently contains **5 automated test cases**, all of which have passed successfully.
 
+## CI/CD Integration – GitHub Actions
+
+This project is integrated with **GitHub Actions** to automatically execute Robot Framework Selenium test cases.
+
+### Workflow Features
+
+- Automated test execution using GitHub Actions.
+- Headless Chrome browser execution.
+- Python 3.12 environment setup.
+- Automatic installation of Robot Framework and SeleniumLibrary dependencies.
+- Manual workflow execution using `workflow_dispatch`.
+- Scheduled nightly execution at 11:30 PM IST.
+- Automatic generation of Robot Framework execution reports.
+
+### Test Reports
+
+After every workflow execution, the following reports are generated:
+
+- `report.html` – Test execution summary.
+- `log.html` – Detailed execution logs.
+- `output.xml` – Machine-readable test execution results.
+
+Reports are uploaded as GitHub Actions artifacts and can be downloaded from the workflow run summary.
+
+### CI/CD Workflow
+
+1. GitHub Actions checks out the repository.
+2. Sets up Python and Chrome.
+3. Installs required dependencies.
+4. Executes Robot Framework test cases in headless mode.
+5. Generates execution reports.
+6. Uploads reports as downloadable artifacts.
+
+
 ## Application Under Test
 
 https://www.saucedemo.com/
