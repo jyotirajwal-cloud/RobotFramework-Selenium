@@ -7,3 +7,6 @@ Results/
 output.xml
 log.html
 report.html
+
+# Selenium Screenshots
+selenium-screenshot-*.png
