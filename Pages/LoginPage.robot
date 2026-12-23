@@ -22,16 +22,44 @@ Login with Valid Credentials
     Enter Password    ${Valid_Password}
     Click Login Button
 
-#below code is to avoid password change popup
+#below code is to avoid password change popup and for local chrome execution
+# without Github actions
+
+#Open Application Browser
+#    ${options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver
+#    ${prefs}=    Create Dictionary
+#    ...    credentials_enable_service=${False}
+#    ...    profile.password_manager_enabled=${False}
+#    ...    profile.password_manager_leak_detection=${False}
+#    Call Method    ${options}    add_experimental_option    prefs    ${prefs}
+#    Open Browser    ${URL}    chrome    options=${options}
+#    Maximize Browser Window
+
+# We want to run this project locally as well as using Github Actions in which Chrome
+#runs in headless mode
+
 Open Application Browser
     ${options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver
+
+    ${headless}=    Get Variable Value    \${HEADLESS}    ${False}
+
     ${prefs}=    Create Dictionary
     ...    credentials_enable_service=${False}
     ...    profile.password_manager_enabled=${False}
     ...    profile.password_manager_leak_detection=${False}
+
     Call Method    ${options}    add_experimental_option    prefs    ${prefs}
+
+    IF    ${headless}
+        Call Method    ${options}    add_argument    --headless
+    END
+
+    Call Method    ${options}    add_argument    --no-sandbox
+    Call Method    ${options}    add_argument    --disable-dev-shm-usage
+
     Open Browser    ${URL}    chrome    options=${options}
     Maximize Browser Window
+
 
 Navigate to Login Page
     Go To    ${URL}

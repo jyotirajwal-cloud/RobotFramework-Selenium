@@ -1,0 +1,59 @@
+#What happens when the workflow runs?
+#1. GitHub downloads your repository.
+#2. Sets up Python and Chrome.
+#3. Installs Robot Framework and SeleniumLibrary.
+#4. Runs all five test cases in headless mode.
+#5. Uploads the HTML reports and XML results as downloadable artifacts.
+
+name: Robot Framework UI Tests
+
+on:
+  # Manual execution
+  # workflow_dispatch enables you to start the tests whenever you want from GitHub Actions.
+  workflow_dispatch:
+
+  # Nightly execution
+  # cron: '0 18 * * *' schedules execution every day at 18:00 UTC, which is 11:30 PM IST.
+  schedule:
+    #Every night at 11:30 PM IST (18:00 UTC)
+    - cron: '0 18 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  robot-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install dependencies
+        run:
+           python -m pip install --upgrade pip
+           python -m pip install robotframework
+           python -m pip install robotframework-seleniumlibrary
+
+      - name: Execute robot Framework tests
+        run:
+          robot --variable HEADLESS:True --outputdir Results TestCases/
+
+      - name: Upload Robot Framework Reports
+        if: always()
+        uses: actions/upload-artificat@v4
+        with:
+          name: robot-framework-reports
+          path:
+            Results/report.html
+            Results/log.html
+            Results/output.xml
+          if-no-files-found: warn
