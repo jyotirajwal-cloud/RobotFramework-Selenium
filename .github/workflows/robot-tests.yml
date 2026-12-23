@@ -49,7 +49,7 @@ jobs:
 
       - name: Upload Robot Framework Reports
         if: always()
-        uses: actions/upload-artificat@v4
+        uses: actions/upload-artifact@v4
         with:
           name: robot-framework-reports
           path:
