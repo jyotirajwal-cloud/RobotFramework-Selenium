@@ -41,9 +41,14 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install robotframework
-          python -m pip install robotframework-seleniumlibrary
-          python -m pip install robotframework-requests
+
+#          python -m pip install robotframework
+#          python -m pip install robotframework-seleniumlibrary
+#          python -m pip install robotframework-requests
+# OR instead of 3 install statements we can use
+# requirements file contains all 3 lib names
+
+           python -m pip install -r requirements.txt
 
       - name: Execute robot Framework tests
         run: |
