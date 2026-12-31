@@ -1,24 +1,40 @@
-# Selenium + Robot Framework Automation Framework
+# Selenium + Robot Framework UI & API Automation Framework
+
+![Robot Framework UI + API Tests](https://github.com/jyotirajwal-cloud/RobotFramework-Selenium/actions/workflows/robot-tests.yml/badge.svg)
 
 ## Project Overview
 
-This project is an end-to-end web automation framework developed using **Robot Framework, SeleniumLibrary and Python**.
+This project is an end-to-end test automation framework developed using **Robot Framework, Python, SeleniumLibrary and RequestsLibrary**.
 
-The framework automates the SauceDemo e-commerce application and follows the **Page Object Model (POM)** design pattern to improve code reusability, maintainability and readability.
+It combines **UI automation and REST API automation** in a single framework.
+
+The UI automation covers the SauceDemo e-commerce application and follows the **Page Object Model (POM)** design pattern.
+
+The API automation uses JSONPlaceholder to validate REST API operations, HTTP status codes and response payloads.
+
+The project is integrated with **GitHub Actions** for automated test execution, including scheduled nightly runs.
 
 ## Tech Stack
 
-- Python
+- Python 3.12
 - Robot Framework
 - SeleniumLibrary
+- RequestsLibrary
 - Selenium WebDriver
+- REST API Testing
 - Google Chrome
 - PyCharm
 - Git and GitHub
+- GitHub Actions
 
 ## Project Structure
 
+```text
 RobotFramework-Selenium/
+│
+├── .github/
+│   └── workflows/
+│       └── robot-tests.yml
 │
 ├── Pages/
 │   ├── LoginPage.robot
@@ -35,10 +51,25 @@ RobotFramework-Selenium/
 ├── TestData/
 │   └── TestData.robot
 │
+├── API/
+│   ├── Resources/
+│   │   └── APIResources.robot
+│   ├── TestCases/
+│   │   └── APITest.robot
+│   └── TestData/
+│       └── APIData.robot
+│
 ├── .gitignore
 └── README.md
+```
 
-## Automated Test Scenarios
+## UI Automation – SeleniumLibrary
+
+### Application Under Test
+
+[https://www.saucedemo.com/](https://www.saucedemo.com/)
+
+### Automated Test Scenarios
 
 1. Verify successful login.
 2. Verify invalid login credentials.
@@ -46,14 +77,41 @@ RobotFramework-Selenium/
 4. Verify adding and removing a product from the cart.
 5. Verify the complete checkout flow and order confirmation.
 
-## Framework Features
+### UI Framework Features
 
 - Page Object Model (POM).
 - Reusable Robot Framework keywords.
 - Centralized test data management.
 - Common test setup and suite teardown.
 - SeleniumLibrary browser automation.
-- Git-based version control.
+- Headless Chrome execution support.
+
+## API Automation – RequestsLibrary
+
+### API Under Test
+
+[https://jsonplaceholder.typicode.com](https://jsonplaceholder.typicode.com)
+
+### Automated Test Scenarios
+
+| Test Scenario | HTTP Method | Expected Status |
+|---|---|---|
+| Retrieve an existing post | GET | 200 |
+| Create a new post | POST | 201 |
+| Update an existing post | PUT | 200 |
+| Delete a post | DELETE | 200 |
+| Retrieve an invalid post | GET | 404 |
+
+### API Framework Features
+
+- REST API automation using RequestsLibrary.
+- Reusable API session and request keywords.
+- Centralized API test data.
+- HTTP status code validation.
+- JSON response payload validation.
+- Positive and negative API testing.
+
+**Note:** JSONPlaceholder is a fake REST API for testing and prototyping. POST, PUT and DELETE operations return simulated responses and do not permanently modify the server's data.
 
 ## Installation and Setup
 
@@ -61,40 +119,75 @@ Install Python and Google Chrome.
 
 Install the required Python packages:
 
+```bash
 python -m pip install robotframework
 python -m pip install robotframework-seleniumlibrary
+python -m pip install robotframework-requests
+```
 
-## Execution
+## Test Execution
 
-**Run all test suites:**
+Run all UI automation tests:
 
-robot TestCases/
+```bash
+python -m robot TestCases/
+```
 
-**Run an individual test suite:**
+Run all API automation tests:
 
-robot TestCases/CheckoutTest.robot
+```bash
+python -m robot API/TestCases/
+```
+
+Run the complete UI and API regression suite:
+
+```bash
+python -m robot TestCases/ API/TestCases/
+```
+
+Run UI tests in headless mode:
+
+```bash
+python -m robot --variable HEADLESS:True TestCases/
+```
 
 ## Test Execution Results
 
-The framework currently contains **5 automated test cases**, all of which have passed successfully.
+The framework contains **10 automated test scenarios**:
+
+- 5 UI automation test cases.
+- 5 API automation test cases.
+
+All 10 tests have passed in the local combined regression execution.
 
 ## CI/CD Integration – GitHub Actions
 
-This project is integrated with **GitHub Actions** to automatically execute Robot Framework Selenium test cases.
+The project is integrated with **GitHub Actions** to execute UI and API automation tests.
 
 ### Workflow Features
 
 - Automated test execution using GitHub Actions.
 - Headless Chrome browser execution.
 - Python 3.12 environment setup.
-- Automatic installation of Robot Framework and SeleniumLibrary dependencies.
+- Automatic dependency installation.
 - Manual workflow execution using `workflow_dispatch`.
 - Scheduled nightly execution at 11:30 PM IST.
-- Automatic generation of Robot Framework execution reports.
+- Combined UI and API regression execution.
+- Automatic Robot Framework report generation.
+- Uploading execution reports as downloadable artifacts.
+
+### CI/CD Workflow
+
+1. GitHub Actions checks out the repository.
+2. Sets up Python and Chrome.
+3. Installs Robot Framework, SeleniumLibrary and RequestsLibrary.
+4. Executes UI and API test suites in headless mode.
+5. Generates HTML and XML execution reports.
+6. Uploads reports as GitHub Actions artifacts.
 
 ### Test Reports
 
-After every workflow execution, the following reports are generated:
+After workflow execution, the following reports are generated:
 
 - `report.html` – Test execution summary.
 - `log.html` – Detailed execution logs.
@@ -102,22 +195,12 @@ After every workflow execution, the following reports are generated:
 
 Reports are uploaded as GitHub Actions artifacts and can be downloaded from the workflow run summary.
 
-### CI/CD Workflow
+## GitHub Repository
 
-1. GitHub Actions checks out the repository.
-2. Sets up Python and Chrome.
-3. Installs required dependencies.
-4. Executes Robot Framework test cases in headless mode.
-5. Generates execution reports.
-6. Uploads reports as downloadable artifacts.
-
-
-## Application Under Test
-
-https://www.saucedemo.com/
+[RobotFramework-Selenium](https://github.com/jyotirajwal-cloud/RobotFramework-Selenium)
 
 ## Author
 
-SDET QA 
+**SDET QA**
 
-Technologies: Selenium, Robot Framework, Python and GitHub
+Technologies: Python | Robot Framework | Selenium | RequestsLibrary | REST API | GitHub Actions
