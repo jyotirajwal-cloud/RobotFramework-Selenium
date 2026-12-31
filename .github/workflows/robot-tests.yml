@@ -1,11 +1,12 @@
-#What happens when the workflow runs?
+# What happens when the workflow runs?
 #1. GitHub downloads your repository.
 #2. Sets up Python and Chrome.
 #3. Installs Robot Framework and SeleniumLibrary.
-#4. Runs all five test cases in headless mode.
-#5. Uploads the HTML reports and XML results as downloadable artifacts.
+#4. Installs Robot Framework and RequestLibrary.
+#5. Runs all ten test cases in headless mode.
+#6. Uploads the HTML reports and XML results as downloadable artifacts.
 
-name: Robot Framework UI Tests
+name: Robot Framework UI + API Tests
 
 on:
   # Manual execution
@@ -42,10 +43,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install robotframework
           python -m pip install robotframework-seleniumlibrary
+          python -m pip install robotframework-requests
 
       - name: Execute robot Framework tests
-        run:
-          robot --variable HEADLESS:True --outputdir Results TestCases/
+        run: |
+          robot --variable HEADLESS:True --outputdir Results TestCases/ API/TestCases/
 
       - name: Upload Robot Framework Reports
         if: always()
